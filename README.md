@@ -13,7 +13,7 @@ Pre-cut map tiles for the GTA V world map, in the standard XYZ slippy-map scheme
 |------------|-------|-------|-------|
 | `satelite` | 0-5   | 1365  | Photographic in-game satellite view |
 | `atlas`    | 0-5   | 1365  | Stylised road map with street labels |
-| `grid`     | —     | 3     | Incomplete, see below |
+| `grid`     | 0-5   | 1365  | Coordinate grid overlay with axes and labels |
 
 ## Why zoom 5 is the ceiling
 
@@ -48,10 +48,12 @@ the nested `{z}/{x}/{y}` layout, to keep the directory count manageable.
 
 ## Grid style
 
-The `grid` overlay (grey field, blue 100-unit coordinate lines, red major axes,
-numeric labels) is only partially present here. Unlike the other two styles no
-master image for it appears to be published anywhere, so it could not be cut
-locally. The three tiles included are the ones that were already cached.
+The `grid` overlay is a grey field with blue 100-unit coordinate lines, red
+major axes, numeric labels and a faint road silhouette. Unlike the other two
+styles, no master image for it appears to be published anywhere, so these tiles
+could not be cut locally and were collected tile by tile instead. They are
+encoded as lossless WebP, since the thin lines and numerals do not survive lossy
+compression cleanly.
 
 ## Provenance
 
