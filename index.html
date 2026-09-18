@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTA V Map Tiles</title>
+<meta name="description" content="Pre-cut GTA V world map tiles in the XYZ slippy-map scheme, 256px WebP, ready for Leaflet.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13'>🗺️</text></svg>">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{
+  --bg:#0f1115; --surface:#171a21; --surface-2:#1e222b; --hairline:#2a2f3a;
+  --ink:#e8ebf0; --ink-dim:#a3abba; --ink-faint:#6f7889;
+  --accent:#57b9f5; --accent-2:#6ee7a8;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#f7f8fa; --surface:#fff; --surface-2:#eef1f5; --hairline:#dde1e8;
+    --ink:#12151b; --ink-dim:#4a5261; --ink-faint:#79818f;
+    --accent:#1f6fb2; --accent-2:#1d8a5a;
+  }
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+}
+.wrap{max-width:1080px; margin:0 auto; padding:0 16px}
+header{padding:56px 0 28px; border-bottom:1px solid var(--hairline)}
+h1{margin:0 0 10px; font-size:clamp(1.9rem,4.5vw,2.8rem); letter-spacing:-.02em}
+.lede{margin:0; color:var(--ink-dim); font-size:1.05rem; max-width:62ch}
+.badges{margin-top:18px; display:flex; gap:8px; flex-wrap:wrap}
+.badge{
+  font:600 .78rem/1 var(--mono); padding:6px 10px; border-radius:999px;
+  background:var(--surface-2); color:var(--ink-dim); border:1px solid var(--hairline);
+}
+section{padding:36px 0; border-bottom:1px solid var(--hairline)}
+h2{margin:0 0 6px; font-size:1.25rem; letter-spacing:-.01em}
+.sub{margin:0 0 18px; color:var(--ink-faint); font-size:.92rem}
+#map{
+  height:520px; border-radius:12px; border:1px solid var(--hairline);
+  background:var(--surface); overflow:hidden;
+}
+.map-hint{margin-top:10px; color:var(--ink-faint); font-size:.85rem}
+.grid{display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.card{background:var(--surface); border:1px solid var(--hairline); border-radius:12px; padding:16px}
+.card h3{margin:0 0 6px; font-size:.82rem; text-transform:uppercase; letter-spacing:.07em; color:var(--ink-faint)}
+.card .val{font:700 1.5rem/1.15 var(--mono); color:var(--accent)}
+.card p{margin:8px 0 0; color:var(--ink-dim); font-size:.9rem}
+table{width:100%; border-collapse:collapse; font-size:.93rem}
+th,td{text-align:left; padding:10px 12px; border-bottom:1px solid var(--hairline)}
+th{color:var(--ink-faint); font-size:.76rem; text-transform:uppercase; letter-spacing:.06em; font-weight:600}
+td code{font:.86rem var(--mono); color:var(--accent-2)}
+pre{
+  background:var(--surface); border:1px solid var(--hairline); border-radius:12px;
+  padding:16px; overflow:auto; font:.86rem/1.6 var(--mono); color:var(--ink);
+}
+.note{
+  background:var(--surface); border:1px solid var(--hairline); border-left:3px solid var(--accent);
+  border-radius:8px; padding:14px 16px; color:var(--ink-dim); font-size:.92rem;
+}
+a{color:var(--accent)}
+footer{padding:28px 0 56px; color:var(--ink-faint); font-size:.85rem}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <h1>GTA V Map Tiles</h1>
+    <p class="lede">
+      The GTA&nbsp;V world map, pre-cut into standard XYZ slippy-map tiles — 256&nbsp;px WebP,
+      three styles, zoom 0–5. Drop straight into Leaflet.
+    </p>
+    <div class="badges">
+      <span class="badge">4,095 tiles</span>
+      <span class="badge">3 styles</span>
+      <span class="badge">z0–z5</span>
+      <span class="badge">WebP q95</span>
+      <span class="badge">58 MB</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>Live demo</h2>
+    <p class="sub">Served straight from this repository via GitHub Pages. Switch styles top-right.</p>
+    <div id="map"></div>
+    <p class="map-hint">Scroll to zoom, drag to pan. Zoom 5 is full native resolution (8192&nbsp;px across).</p>
+  </section>
+
+  <section>
+    <h2>Styles</h2>
+    <p class="sub">Each style is a complete pyramid from z0 to z5.</p>
+    <table>
+      <thead><tr><th>Style</th><th>Path</th><th>Tiles</th><th>Encoding</th></tr></thead>
+      <tbody>
+        <tr><td>Satellite</td><td><code>satelite/{z}/{x}-{y}.webp</code></td><td>1,365</td><td>WebP q95</td></tr>
+        <tr><td>Atlas</td><td><code>atlas/{z}/{x}-{y}.webp</code></td><td>1,365</td><td>WebP q95</td></tr>
+        <tr><td>Grid</td><td><code>grid/{z}/{x}-{y}.webp</code></td><td>1,365</td><td>WebP lossless</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Why zoom 5 is the ceiling</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Master size</h3>
+        <div class="val">8192²</div>
+        <p>One master per style. At 256 px per tile that is 32×32 tiles — exactly zoom 5.</p>
+      </div>
+      <div class="card">
+        <h3>z5 fidelity</h3>
+        <div class="val">1:1</div>
+        <p>Zoom 5 is a direct crop of the master, no resampling. Lower zooms are Lanczos downscales.</p>
+      </div>
+      <div class="card">
+        <h3>"20K" tiles</h3>
+        <div class="val">~45 dB</div>
+        <p>Repos advertising higher zooms are upscaling: their z6 matches their own z5 magnified 2×, i.e. no new detail.</p>
+      </div>
+    </div>
+    <p style="margin-top:16px" class="note">
+      No higher-resolution render of this map appears to be published anywhere. Anything above z5
+      has to be interpolated rather than sourced, so it is deliberately not included here.
+    </p>
+  </section>
+
+  <section>
+    <h2>Usage</h2>
+    <p class="sub">The tile grid maps onto <code>L.CRS.Simple</code> with a 1/32 scale, letting you work in image pixels.</p>
+<pre>const CRS = L.extend({}, L.CRS.Simple, {
+  // 8192 px master / 256 px tiles = 32 tiles at z5
+  transformation: new L.Transformation(1/32, 0, 1/32, 0)
+});
+
+const map = L.map('map', { crs: CRS, minZoom: 0, maxZoom: 5 });
+
+L.tileLayer('https://viruxe.github.io/gtav-map-tiles/satelite/{z}/{x}-{y}.webp', {
+  minZoom: 0, maxZoom: 5, noWrap: true,
+  bounds: [[0, 0], [8192, 8192]]
+}).addTo(map);
+
+map.fitBounds([[0, 0], [8192, 8192]]);</pre>
+    <p class="note">
+      Note the <code>{x}-{y}</code> filename form: tiles are one directory per zoom rather than the
+      nested <code>{z}/{x}/{y}</code> layout, to keep directory counts manageable.
+    </p>
+  </section>
+
+  <section>
+    <h2>Encoding</h2>
+    <p class="sub">WebP was measured against the master as both smaller and higher quality than the JPEG it replaced.</p>
+    <table>
+      <thead><tr><th>Format</th><th>Size</th><th>PSNR vs master</th></tr></thead>
+      <tbody>
+        <tr><td>JPEG q92</td><td>42.8 KB</td><td>39.2 dB</td></tr>
+        <tr><td><strong>WebP q95</strong></td><td><strong>40.5 KB</strong></td><td><strong>41.9 dB</strong></td></tr>
+        <tr><td>WebP q90</td><td>32.4 KB</td><td>39.0 dB</td></tr>
+      </tbody>
+    </table>
+    <p class="map-hint">Representative detailed tile (z5 16-16). The grid style uses lossless WebP, since thin lines and numerals do not survive lossy compression cleanly.</p>
+  </section>
+
+  <footer class="wrap" style="padding-left:0;padding-right:0">
+    Derived from publicly circulated GTA&nbsp;V map renders. Grand Theft Auto&nbsp;V and all associated
+    map artwork are the property of Rockstar Games. This project is unofficial and is not affiliated
+    with or endorsed by Rockstar Games. ·
+    <a href="https://github.com/VIRUXE/gtav-map-tiles">Source on GitHub</a>
+  </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function () {
+  var SIZE = 8192;
+  var CRS = L.extend({}, L.CRS.Simple, {
+    transformation: new L.Transformation(1 / 32, 0, 1 / 32, 0)
+  });
+
+  var bounds = [[0, 0], [SIZE, SIZE]];
+  var map = L.map('map', {
+    crs: CRS, minZoom: 0, maxZoom: 5, zoomSnap: 0.25, attributionControl: true
+  });
+
+  function layer(style) {
+    return L.tileLayer(style + '/{z}/{x}-{y}.webp', {
+      minZoom: 0, maxZoom: 5, noWrap: true, bounds: bounds,
+      attribution: 'Map artwork &copy; Rockstar Games'
+    });
+  }
+
+  var satelite = layer('satelite');
+  var atlas = layer('atlas');
+  var grid = layer('grid');
+
+  satelite.addTo(map);
+  L.control.layers({ 'Satellite': satelite, 'Atlas': atlas, 'Grid': grid }).addTo(map);
+  map.fitBounds(bounds);
+})();
+</script>
+</body>
+</html>
